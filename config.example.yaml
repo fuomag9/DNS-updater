@@ -1,0 +1,48 @@
+# Cloudflare DNS Updater Configuration
+# Copy this file to config.yaml and customize
+
+cloudflare:
+  # API token with DNS edit permissions
+  # Can be set here or via CF_API_TOKEN environment variable
+  api_token: "${CF_API_TOKEN}"
+
+settings:
+  # How often to check for IP changes (in seconds)
+  check_interval: 300  # 5 minutes
+
+  # HTTP health check port (0 to disable)
+  health_port: 8080
+
+  # Log format: "text" or "json"
+  log_format: "text"
+
+  # IP detection services (tried in order until one succeeds)
+  ip_services:
+    - https://api.ipify.org
+    - https://ifconfig.me/ip
+    - https://icanhazip.com
+
+# DNS zones and records to update
+# Use "zone" (domain name) or "zone_id" (Cloudflare ID) to identify each zone.
+# "zone" is resolved automatically on startup via the Cloudflare API.
+zones:
+  # Example using zone name (recommended)
+  - zone: "example.com"
+    records:
+      - name: "home.example.com"
+        type: "A"
+        proxied: false
+        ttl: 300
+
+      - name: "vpn.example.com"
+        type: "A"
+        proxied: true
+        # TTL is automatic when proxied
+
+  # Example using zone ID directly
+  # - zone_id: "your_zone_id_here"
+  #   records:
+  #     - name: "server.another-domain.com"
+  #       type: "A"
+  #       proxied: false
+  #       ttl: 120
