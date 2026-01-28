@@ -2,6 +2,7 @@ services:
   dns-updater:
     build: .
     container_name: cloudflare-dns-updater
+    image: ghcr.io/fuomag9/dns-updater:latest
     restart: unless-stopped
     environment:
       - CF_API_TOKEN=${CF_API_TOKEN}
