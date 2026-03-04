@@ -25,7 +25,7 @@ jobs:
         run: CGO_ENABLED=0 go build -ldflags="-s -w" -o dns-updater .
 
       - name: Upload binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dns-updater
           path: dns-updater
